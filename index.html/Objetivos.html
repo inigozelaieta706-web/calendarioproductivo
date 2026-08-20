@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        Objetivos:
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        html {
+            background-color: #2B5858;;
+            text-align: center;
+        }
+        #titulo {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+        }
+        textarea {
+            width: 600px;
+            height: 400px;
+            margin-left: 450px;
+            margin-right: 500px;
+        }
+        #boton {
+            width: 100px;
+            height: 20px;
+        } 
+        #editar {
+            width: 100px;
+            height: 20px;
+        }
+        #regreso {
+            height: 40px;        
+        }
+        @media (max-width: 600px) {
+
+    body {
+        padding: 20px 15px;
+        margin: 0;
+    }
+
+    #titulo {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 10px 10px 30px;
+    }
+
+    textarea {
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+
+        margin-left: 0;
+        margin-right: 0;
+
+        box-sizing: border-box;
+
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    #boton,
+    #editar {
+        width: 120px;
+        height: 45px;
+
+        font-size: 15px;
+
+        border-radius: 10px;
+        border: 2px solid black;
+    }
+
+    #regreso {
+        width: 90%;
+        max-width: 350px;
+        height: 50px;
+
+        font-size: 15px;
+
+        border-radius: 12px;
+        border: 2px solid black;
+
+        padding: 5px;
+    }
+
+    #listaObjetivos {
+        width: 100%;
+        max-width: 500px;
+
+        margin: 25px auto;
+
+        text-align: left;
+
+        font-size: 18px;
+    }
+
+    #listaObjetivos div {
+        display: flex;
+        align-items: center;
+
+        gap: 8px;
+
+        margin: 10px 0;
+    }
+
+    #listaObjetivos input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+
+        flex-shrink: 0;
+    }
+
+}
+    </style>
+
+</head>
+<body>
+    <h1 id="titulo">
+        Aqui apuntaras todos tus objetivos:
+    </h1>
+    <textarea id="textarea">Apunta aqui tus objetivos :)</textarea>
+    <br><br>
+    <button id="boton"><strong>¡ADELANTE!</strong></button>
+    <button id="editar"><strong>EDITAR</strong></button>
+    <br><br><br>
+    <button id="regreso" onclick="window.location.href='index.html'">
+        <strong>Regresar a pagina principal.</strong>
+    </button>
+    <script>
+        // ==============================
+// OBJETIVOS CON GUARDADO
+// ==============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const textarea = document.getElementById("textarea");
+    const boton = document.getElementById("boton");
+    const editar = document.getElementById("editar");
+
+    const CLAVE = "objetivos_guardados";
+
+    let contenedor = document.createElement("div");
+    contenedor.id = "listaObjetivos";
+
+    // Lo metemos debajo de los botones
+    editar.parentNode.insertBefore(contenedor, editar.nextSibling);
+
+
+    // ==============================
+    // MOSTRAR OBJETIVOS
+    // ==============================
+
+    function mostrarObjetivos() {
+
+        contenedor.innerHTML = "";
+
+        const datos = localStorage.getItem(CLAVE);
+
+        if (!datos) {
+            return;
+        }
+
+        const objetivos = JSON.parse(datos);
+
+        objetivos.forEach(function (objetivo, indice) {
+
+            const linea = document.createElement("div");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = objetivo.marcado;
+
+            const texto = document.createElement("span");
+            texto.textContent = " " + objetivo.texto;
+
+
+            // Si estaba marcado
+            if (checkbox.checked) {
+                texto.style.textDecoration = "line-through";
+            }
+
+
+            // Cuando se marca/desmarca
+            checkbox.addEventListener("change", function () {
+
+                if (checkbox.checked) {
+                    texto.style.textDecoration = "line-through";
+                } else {
+                    texto.style.textDecoration = "none";
+                }
+
+                guardarCheckboxes();
+
+            });
+
+
+            linea.appendChild(checkbox);
+            linea.appendChild(texto);
+
+            contenedor.appendChild(linea);
+
+        });
+    }
+
+
+    // ==============================
+    // GUARDAR CHECKBOXES
+    // ==============================
+
+    function guardarCheckboxes() {
+
+        const datos = localStorage.getItem(CLAVE);
+
+        if (!datos) {
+            return;
+        }
+
+        const objetivos = JSON.parse(datos);
+
+        const checkboxes = contenedor.querySelectorAll(
+            "input[type='checkbox']"
+        );
+
+        checkboxes.forEach(function (checkbox, indice) {
+
+            if (objetivos[indice]) {
+                objetivos[indice].marcado = checkbox.checked;
+            }
+
+        });
+
+        localStorage.setItem(
+            CLAVE,
+            JSON.stringify(objetivos)
+        );
+    }
+
+
+    // ==============================
+    // BOTÓN ADELANTE
+    // ==============================
+
+    boton.addEventListener("click", function () {
+
+        const texto = textarea.value;
+
+        const lineas = texto.split("\n");
+
+        const objetivos = [];
+
+
+        lineas.forEach(function (linea) {
+
+            if (linea.trim() !== "") {
+
+                objetivos.push({
+                    texto: linea.trim(),
+                    marcado: false
+                });
+
+            }
+
+        });
+
+
+        // Guardar objetivos
+        localStorage.setItem(
+            CLAVE,
+            JSON.stringify(objetivos)
+        );
+
+
+        // Mostrar checkboxes
+        mostrarObjetivos();
+
+
+        // Ocultar textarea
+        textarea.style.display = "none";
+
+    });
+
+
+    // ==============================
+    // BOTÓN EDITAR
+    // ==============================
+
+    editar.addEventListener("click", function () {
+
+        const datos = localStorage.getItem(CLAVE);
+
+        if (datos) {
+
+            const objetivos = JSON.parse(datos);
+
+            textarea.value = objetivos
+                .map(function (objetivo) {
+                    return objetivo.texto;
+                })
+                .join("\n");
+
+        }
+
+        // Mostrar textarea
+        textarea.style.display = "block";
+
+    });
+
+
+    // ==============================
+    // CARGAR AL ABRIR / RECARGAR
+    // ==============================
+
+    const datosGuardados = localStorage.getItem(CLAVE);
+
+    if (datosGuardados) {
+
+        mostrarObjetivos();
+
+        // Ocultar textarea porque ya hay objetivos
+        textarea.style.display = "none";
+
+    }
+
+});
+    </script>
+
+</body>
+</html>

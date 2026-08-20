@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<head>
+    <title>Calendario</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body{
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #2B5858;
+            text-align: center;
+        }
+        #summary {
+            font-size: 30px;
+            text-align: center;
+            border: 2px double black;
+            border-radius: 30px;
+            padding: 10px;
+            margin-left: 500px;
+            margin-right: 500px;
+        }
+        #summary {
+               background-color: aliceblue;
+               transition: background-color 0.5s ease;
+        }
+        #summary:hover {
+            background-color: aquamarine;
+        }
+        #calendario {
+            margin-left: 420px;
+            font-size: 25px;
+            
+        }
+        #calendario {
+            table, th, td { border:1px solid black}
+        }
+        .button {
+            background-color: #2B5858;
+            border-color: black;
+            font-size: 25px;
+        }
+        #tareas {
+            width: 600px;
+            height: 200px;
+            background-color: #2B5858;
+            font-size: 25px;
+            font-style: oblique;
+            display: block;
+            margin-left: 453px;
+            margin-right: 500px;
+        }
+        a {
+            text-decoration: none;
+            color: black;
+        }
+        td {
+            margin: 10px;
+            margin-top: 10px;
+            height: 20px;
+        }
+        #resultado {
+            white-space: pre-line;
+        }
+            * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    header{
+       background-color: #102F35;
+       border: 3px solid black;
+       border-radius: 15px;
+       position:fixed;
+       width: 100%;
+       
+    }
+    #head {
+        font-size: 20px;
+    }
+    nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+.notas {
+    position: fixed;
+    left: 20px;
+    top: 150px;
+
+    width: 250px;
+    height: 400px;
+
+    background-color: #102F35;
+    border: 3px solid black;
+    border-radius:23px;
+    padding: 10px;
+}
+
+.notas textarea {
+    width: 100%;
+    height: 100%;
+
+    background-color: #E8FFF7;
+    color: #102F35;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 10px;
+    font-size: 18px;
+    font-family: inherit;
+
+    resize: none;
+}
+  #buton {
+        width: 190px;
+        height: 50px;
+  }  
+  #resultado {
+    border: 3px solid black;
+    font-size: 20px;
+    border-radius: 15px;
+    margin-left: 500px;
+    margin-right: 500px;
+
+  }
+  #editar {
+    width: 190px;
+    height: 50px;
+
+  }
+  #objetivo {
+    background-color: #102F35;;
+    border: 1px hidden #102F35;;
+    font-size: 20px;
+  }
+  #progreso {
+    background-color: #102F35;;
+    border: 1px hidden #102F35;;
+    font-size: 20px;
+  }
+  #ayuda {
+    background-color: #102F35;;
+    border: 1px hidden #102F35;;
+    font-size: 20px;
+  }
+ @media (max-width: 600px) {
+
+    /* =========================
+       CONFIGURACIÓN GENERAL
+       ========================= */
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        font-size: 16px;
+    }
+
+
+    /* =========================
+       CABECERA
+       ========================= */
+
+    header {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+
+        width: calc(100% - 16px);
+        height: auto;
+
+        padding: 10px;
+        box-sizing: border-box;
+
+        border-radius: 18px;
+
+        z-index: 1000;
+    }
+
+    nav {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 6px;
+    }
+
+
+    /* LOGO */
+
+    nav img {
+        width: 75px;
+        height: 75px;
+
+        object-fit: contain;
+
+        flex-shrink: 0;
+    }
+
+
+    /* BOTONES DEL MENÚ */
+
+    #objetivo,
+    #progreso,
+    #ayuda {
+
+        flex: 1;
+
+        min-width: 0;
+
+        height: 55px;
+
+        padding: 5px;
+
+        border-radius: 12px;
+
+        font-size: 14px;
+
+        white-space: normal;
+    }
+
+
+    /* =========================
+       ESPACIO DEBAJO DEL MENÚ
+       ========================= */
+
+    body > br {
+        display: none;
+    }
+
+    h1 {
+        padding-top: 125px;
+
+        margin: 0 15px 30px;
+
+        font-size: 27px;
+
+        line-height: 1.2;
+    }
+
+
+    /* =========================
+       CALENDARIO
+       ========================= */
+
+    details {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    #summary {
+        width: calc(100% - 30px);
+
+        margin: 0 auto 25px;
+
+        padding: 12px;
+
+        box-sizing: border-box;
+
+        font-size: 22px;
+
+        border-radius: 20px;
+    }
+
+
+    #calendario {
+        width: calc(100% - 20px);
+
+        margin: 0 auto;
+
+        border-collapse: collapse;
+
+        font-size: 13px;
+
+        table-layout: fixed;
+    }
+
+
+    #calendario th,
+    #calendario td {
+        width: 14.28%;
+
+        height: 48px;
+
+        padding: 2px;
+
+        border: 1px solid black;
+    }
+
+
+    #calendario th {
+        font-size: 11px;
+
+        word-break: break-word;
+    }
+
+
+    .button {
+        width: 100%;
+        height: 42px;
+
+        padding: 0;
+
+        font-size: 16px;
+
+        border: 1px solid black;
+
+        border-radius: 8px;
+    }
+
+
+    .button a {
+        display: flex;
+
+        width: 100%;
+        height: 100%;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* =========================
+       NOTAS
+       ========================= */
+
+    .notas {
+
+        /* IMPORTANTE:
+           Ya NO son fixed en móvil */
+
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: calc(100% - 30px);
+
+        height: 220px;
+
+        margin: 30px auto 35px;
+
+        padding: 10px;
+
+        box-sizing: border-box;
+
+        border-radius: 20px;
+    }
+
+
+    .notas textarea {
+
+        width: 100%;
+        height: 100%;
+
+        box-sizing: border-box;
+
+        font-size: 17px;
+
+        padding: 12px;
+
+        border-radius: 12px;
+    }
+
+
+    /* =========================
+       COSAS PARA HACER
+       ========================= */
+
+    #cosasparahacer {
+
+        margin: 25px 15px 15px;
+
+        font-size: 22px !important;
+    }
+
+
+    #tareas {
+
+        display: block;
+
+        width: calc(100% - 30px);
+
+        height: 180px;
+
+        margin: 0 auto;
+
+        box-sizing: border-box;
+
+        font-size: 18px;
+
+        padding: 12px;
+
+        border-radius: 15px;
+
+        resize: vertical;
+    }
+
+
+    /* =========================
+       RESULTADO DE LAS TAREAS
+       ========================= */
+
+    #resultado {
+
+        width: calc(100% - 30px);
+
+        margin: 20px auto;
+
+        padding: 12px;
+
+        box-sizing: border-box;
+
+        font-size: 17px;
+
+        border-radius: 15px;
+
+        text-align: left;
+
+        overflow-wrap: anywhere;
+    }
+
+
+    #resultado div {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 8px;
+
+        margin: 8px 0;
+    }
+
+
+    #resultado input[type="checkbox"] {
+
+        width: 20px;
+        height: 20px;
+
+        flex-shrink: 0;
+    }
+
+
+    /* =========================
+       BOTONES INFERIORES
+       ========================= */
+
+    #editar,
+    #buton {
+
+        width: calc(100% - 60px);
+
+        max-width: 350px;
+
+        height: 50px;
+
+        margin: 10px auto;
+
+        font-size: 17px;
+
+        border-radius: 15px;
+    }
+
+
+    /* =========================
+       QUITAR ESPACIOS GIGANTES
+       ========================= */
+
+    .contenido {
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+}
+    </style>
+</head>
+<body>
+        <header id="head">
+        <nav>
+        <img src="logo.png" width="100" height="100"/>
+     <button onclick="window.location.href='Objetivos.html'" id="objetivo"><strong>Objetivos</strong></button>
+     <button onclick="window.location.href='Progreso.html'" id="progreso"><strong>Progreso</strong></button>
+     <button onclick="window.location.href='Ayuda.html'" id="ayuda"><strong>Pedir ayuda</strong></button>
+     </nav>
+    </header>
+    <br><br><br><br><br><br><br><br>
+  <h1>Calendario de la productividad:</h1>  
+<br><br><br>
+  <details>
+    <summary id="summary"> Calendario </summary>
+     <p id="calendario">
+  <table id="calendario" style="border: 1px solid black">
+    <br><br><br><br><br>
+    <div class="contenido">
+    <tr>
+        <th>Lunes</th>
+        <th>Martes</th>
+        <th>Miércoles</th>
+        <th>Jueves</th>
+        <th>Viernes</th>
+        <th>Sábado</th>
+        <th>Domingo</th>
+    </tr>
+
+    <tr>
+        <td><button class="button" id="1" ><a href="#tareas">1</a></button></td>
+        <td><button class="button" id="2"><a href="#tareas">2</a></button></td>
+        <td><button class="button" id="3"><a href="#tareas">3</a></button></td>
+        <td><button class="button" id="4"><a href="#tareas">4</a></button></td>
+        <td><button class="button" id="5"><a href="#tareas">5</a></button></td>
+        <td><button class="button" id="6"><a href="#tareas">6</a></button></td>
+        <td><button class="button" id="7"><a href="#tareas">7</a></button></td>
+    </tr>
+
+    <tr>
+        <td><button class="button" id="8"><a href="#tareas">8</a></button></td>
+        <td><button class="button" id="9"><a href="#tareas">9</a></button></td>
+        <td><button class="button" id="10"><a href="#tareas">10</a></button></td>
+        <td><button class="button" id="11"><a href="#tareas">11</a></button></td>
+        <td><button class="button" id="12"><a href="#tareas">12</a></button></td>
+        <td><button class="button" id="13"><a href="#tareas">13</a></button></td>
+        <td><button class="button" id="14"><a href="#tareas">14</a></button></td>
+    </tr>
+
+    <tr>
+        <td><button class="button" id="15"><a href="#tareas">15</a></button></td>
+        <td><button class="button" id="16"><a href="#tareas">16</a></button></td>
+        <td><button class="button" id="17"><a href="#tareas">17</a></button></td>
+        <td><button class="button" id="18"><a href="#tareas">18</a></button></td>
+        <td><button class="button" id="19"><a href="#tareas">19</a></button></td>
+        <td><button class="button" id="20"><a href="#tareas">20</a></button></td>
+        <td><button class="button" id="21"><a href="#tareas">21</a></button></td>
+    </tr>
+
+    <tr>
+        <td><button class="button" id="22"><a href="#tareas">22</a></button></td>
+        <td><button class="button" id="23"><a href="#tareas">23</a></button></td>
+        <td><button class="button" id="24"><a href="#tareas">24</a></button></td>
+        <td><button class="button" id="25"><a href="#tareas">25</a></button></td>
+        <td><button class="button" id="26"><a href="#tareas">26</a></button></td>
+        <td><button class="button" id="27"><a href="#tareas">27</a></button></td>
+        <td><button class="button" id="28"><a href="#tareas">28</a></button></td>
+    </tr>
+
+    <tr>
+        <td><button class="button" id="29"><a href="#tareas">29</a></button></td>
+        <td><button class="button" id="30"><a href="#tareas">30</a></button></td>
+        <td><button class="button" id="31"><a href="#tareas">31</a></a></button></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    </div>
+</table>
+  </p>
+  <div  class="notas">
+    <textarea id="notas">Escribe aqui tus notas: </textarea>
+  </div>
+    <br><br><br><br><br><br><br><br>
+  <div>
+    <p style="font-size: 25px;" id="cosasparahacer"><strong>Cosas para hacer hoy:</strong></p>
+    <br><br>
+    <textarea name="Tareas" id="tareas">¡Escribe aqui tus tareas!</textarea>
+    <p id="resultado"></p>
+    <br><br>
+    <script>
+// ==============================
+// GUARDAR Y MOSTRAR LAS TAREAS
+// ==============================
+
+function guardarTexto() {
+
+    let textarea = document.getElementById("tareas");
+    let resultado = document.getElementById("resultado");
+
+    let tareas = textarea.value.split("\n");
+
+    resultado.innerHTML = "";
+
+    tareas.forEach(function(tarea) {
+
+        if (tarea.trim() !== "") {
+
+            let linea = document.createElement("div");
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+
+            let texto = document.createElement("span");
+            texto.textContent = " " + tarea;
+
+            checkbox.addEventListener("change", function() {
+
+                if (checkbox.checked) {
+                    texto.style.textDecoration = "line-through";
+                } else {
+                    texto.style.textDecoration = "none";
+                }
+
+                guardarPagina();
+            });
+
+            linea.appendChild(checkbox);
+            linea.appendChild(texto);
+
+            resultado.appendChild(linea);
+        }
+    });
+
+    textarea.style.display = "none";
+    resultado.style.display = "block";
+
+    if (tareas.some(tarea => tarea.trim() !== "")) {
+        resultado.style.border = "3px solid black";
+    } else {
+        resultado.style.border = "none";
+    }
+
+    guardarPagina();
+}
+
+
+// ==============================
+// SISTEMA DE GUARDADO DIARIO
+// ==============================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const CLAVE = "mi_pagina";
+    const CLAVE_FECHA = "mi_pagina_fecha";
+
+
+    // ==============================
+    // OBTENER FECHA
+    // ==============================
+
+    function obtenerFecha() {
+
+        const ahora = new Date();
+
+        return ahora.getFullYear() + "-" +
+            String(ahora.getMonth() + 1).padStart(2, "0") + "-" +
+            String(ahora.getDate()).padStart(2, "0");
+    }
+
+
+    // ==============================
+    // GUARDAR TODO
+    // ==============================
+
+    window.guardarPagina = function() {
+
+        const textarea = document.getElementById("tareas");
+        const resultado = document.getElementById("resultado");
+        const notas = document.getElementById("notas");
+
+        const tareas = [];
+
+        if (resultado) {
+
+            resultado.querySelectorAll(":scope > div").forEach(function(linea) {
+
+                const checkbox = linea.querySelector("input");
+                const texto = linea.querySelector("span");
+
+                if (checkbox && texto) {
+
+                    tareas.push({
+                        texto: texto.textContent.trim(),
+                        marcada: checkbox.checked
+                    });
+
+                }
+
+            });
+
+        }
+
+
+        const datos = {
+
+            // TAREAS
+            textoTextarea: textarea ? textarea.value : "",
+
+            textareaOculto: textarea
+                ? textarea.style.display === "none"
+                : false,
+
+            // RESULTADO
+            resultadoVisible: resultado
+                ? resultado.style.display !== "none"
+                : true,
+
+            borde: resultado
+                ? resultado.style.border
+                : "",
+
+            tareas: tareas,
+
+            // NOTAS
+            notas: notas
+                ? notas.value
+                : "Escribe aqui tus notas:"
+
+        };
+
+
+        localStorage.setItem(
+            CLAVE,
+            JSON.stringify(datos)
+        );
+
+        localStorage.setItem(
+            CLAVE_FECHA,
+            obtenerFecha()
+        );
+    };
+
+
+    // ==============================
+    // CARGAR TODO
+    // ==============================
+
+    function cargarPagina() {
+
+        const guardado = localStorage.getItem(CLAVE);
+
+        if (!guardado) {
+            return;
+        }
+
+        const datos = JSON.parse(guardado);
+
+        const textarea = document.getElementById("tareas");
+        const resultado = document.getElementById("resultado");
+        const notas = document.getElementById("notas");
+
+
+        // ==============================
+        // CARGAR TAREAS
+        // ==============================
+
+        if (textarea) {
+
+            textarea.value = datos.textoTextarea || "";
+
+            if (datos.textareaOculto === true) {
+                textarea.style.display = "none";
+            } else {
+                textarea.style.display = "block";
+            }
+
+        }
+
+
+        // ==============================
+        // CARGAR RESULTADO
+        // ==============================
+
+        if (resultado) {
+
+            resultado.innerHTML = "";
+
+            if (datos.tareas) {
+
+                datos.tareas.forEach(function(tarea) {
+
+                    let linea = document.createElement("div");
+
+                    let checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = tarea.marcada;
+
+                    let texto = document.createElement("span");
+                    texto.textContent = " " + tarea.texto;
+
+
+                    if (checkbox.checked) {
+                        texto.style.textDecoration = "line-through";
+                    }
+
+
+                    checkbox.addEventListener("change", function() {
+
+                        if (checkbox.checked) {
+                            texto.style.textDecoration = "line-through";
+                        } else {
+                            texto.style.textDecoration = "none";
+                        }
+
+                        guardarPagina();
+
+                    });
+
+
+                    linea.appendChild(checkbox);
+                    linea.appendChild(texto);
+
+                    resultado.appendChild(linea);
+
+                });
+
+            }
+
+            resultado.style.border = datos.borde || "none";
+
+            if (datos.resultadoVisible === false) {
+                resultado.style.display = "none";
+            } else {
+                resultado.style.display = "block";
+            }
+
+        }
+
+
+        // ==============================
+        // CARGAR NOTAS
+        // ==============================
+
+        if (notas) {
+            notas.value = datos.notas || "";
+        }
+
+    }
+
+
+    // ==============================
+    // BOTÓN EDITAR
+    // ==============================
+
+    const editarBtn = document.getElementById("editar");
+
+    if (editarBtn) {
+
+        editarBtn.addEventListener("click", function() {
+
+            const textarea = document.getElementById("tareas");
+            const resultado = document.getElementById("resultado");
+
+            textarea.style.display = "block";
+            resultado.style.display = "none";
+
+            guardarPagina();
+
+        });
+
+    }
+
+
+    // ==============================
+    // COMPROBAR EL DÍA
+    // ==============================
+
+    const fechaActual = obtenerFecha();
+    const fechaGuardada = localStorage.getItem(CLAVE_FECHA);
+
+
+    if (fechaGuardada !== fechaActual) {
+
+        localStorage.removeItem(CLAVE);
+
+        localStorage.setItem(
+            CLAVE_FECHA,
+            fechaActual
+        );
+
+    }
+
+
+    // ==============================
+    // CARGAR LO GUARDADO
+    // ==============================
+
+    cargarPagina();
+
+
+    // ==============================
+    // GUARDAR AL ESCRIBIR
+    // ==============================
+
+    document.addEventListener("input", function() {
+        guardarPagina();
+    });
+
+
+    document.addEventListener("change", function() {
+        guardarPagina();
+    });
+
+
+    // ==============================
+    // DETECTAR LAS 00:00
+    // ==============================
+
+    setInterval(function() {
+
+        const fechaNueva = obtenerFecha();
+
+        const fechaGuardada =
+            localStorage.getItem(CLAVE_FECHA);
+
+
+        if (fechaNueva !== fechaGuardada) {
+
+            localStorage.removeItem(CLAVE);
+
+            localStorage.setItem(
+                CLAVE_FECHA,
+                fechaNueva
+            );
+
+            location.reload();
+
+        }
+
+    }, 1000);
+
+});
+    </script>
+  </div>
+  <div>
+    <button id="editar"><strong>EDITAR ✏️</strong> </button>
+  </div>
+  <br><br>
+  <div>
+    <button onclick="guardarTexto()" id="buton"><strong>¡ADELANTE!</strong></button>
+    <br><br>
+  </div>
+  </details>
+
+ 
+</body>
+</html>

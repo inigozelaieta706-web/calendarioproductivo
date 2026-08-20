@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        Progreso
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        html {
+            background-color: #2B5858;
+            text-align: center;
+        }
+        h1 {
+            font-size: 35px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            
+        }
+        textarea {
+            width: 600px;
+            height: 400px;
+            margin-left: 450px;
+            margin-right: 500px;
+        }
+        #regreso {
+            height: 40px;
+        }
+        @media (max-width: 600px) {
+
+    body {
+        padding: 20px 15px;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 30px;
+        margin: 10px 0 30px;
+    }
+
+    textarea {
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+
+        margin-left: 0;
+        margin-right: 0;
+
+        box-sizing: border-box;
+
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    #boton,
+    #editar {
+        width: 120px;
+        height: 45px;
+
+        font-size: 15px;
+
+        border-radius: 10px;
+        border: 2px solid black;
+    }
+
+    #progresoMostrado {
+        width: 100%;
+        max-width: 500px;
+
+        margin: 25px auto;
+
+        padding: 15px;
+
+        box-sizing: border-box;
+
+        font-size: 18px;
+
+        text-align: left;
+
+        background-color: #E8FFF7;
+
+        border: 3px solid black;
+        border-radius: 15px;
+
+        overflow-wrap: anywhere;
+    }
+
+    #regreso {
+        width: 90%;
+        max-width: 350px;
+
+        height: 50px;
+
+        font-size: 15px;
+
+        padding: 5px;
+
+        border-radius: 12px;
+        border: 2px solid black;
+    }
+
+}
+    </style>
+</head>
+<body>
+<h1>Progreso:</h1>
+<textarea>Escribe tu progreso durante el año</textarea>
+    <br><br>
+    <button id="boton"><strong>¡ADELANTE!</strong></button>
+    <button id="editar"><strong>EDITAR</strong></button>
+    <br><br><br>
+    <button id="regreso" onclick="window.location.href='index.html'">
+        <strong>Regresar a pagina principal.</strong>
+    </button>
+    <script>
+        // ==============================
+// PROGRESO CON GUARDADO
+// ==============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const textarea = document.querySelector("textarea");
+    const boton = document.getElementById("boton");
+    const editar = document.getElementById("editar");
+
+    const CLAVE = "progreso_guardado";
+
+
+    // ==============================
+    // CREAR ZONA PARA MOSTRAR PROGRESO
+    // ==============================
+
+    const progreso = document.createElement("div");
+
+    progreso.id = "progresoMostrado";
+
+    editar.parentNode.insertBefore(
+        progreso,
+        editar.nextSibling
+    );
+
+
+    // ==============================
+    // MOSTRAR PROGRESO
+    // ==============================
+
+    function mostrarProgreso() {
+
+        const textoGuardado =
+            localStorage.getItem(CLAVE);
+
+        if (!textoGuardado) {
+            return;
+        }
+
+        progreso.textContent = textoGuardado;
+
+        // Mantener los saltos de línea
+        progreso.style.whiteSpace = "pre-wrap";
+
+        // Ocultar textarea
+        textarea.style.display = "none";
+    }
+
+
+    // ==============================
+    // BOTÓN ADELANTE
+    // ==============================
+
+    boton.addEventListener("click", function () {
+
+        const texto = textarea.value;
+
+        // Guardar el progreso
+        localStorage.setItem(
+            CLAVE,
+            texto
+        );
+
+        // Mostrarlo
+        mostrarProgreso();
+
+    });
+
+
+    // ==============================
+    // BOTÓN EDITAR
+    // ==============================
+
+    editar.addEventListener("click", function () {
+
+        const textoGuardado =
+            localStorage.getItem(CLAVE);
+
+        if (textoGuardado !== null) {
+
+            textarea.value = textoGuardado;
+
+        }
+
+        // Mostrar textarea
+        textarea.style.display = "block";
+
+    });
+
+
+    // ==============================
+    // CARGAR AL ABRIR LA PÁGINA
+    // ==============================
+
+    const progresoGuardado =
+        localStorage.getItem(CLAVE);
+
+    if (progresoGuardado !== null) {
+
+        mostrarProgreso();
+
+    }
+
+});
+    </script>
+</body>   
+</html> 
